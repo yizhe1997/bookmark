@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Bookmark Manager",
+  "version": "0.4.1",
+  "description": "Files new bookmarks for you, and finds the ones you forgot you had.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6Me3zcgsWPLKyTHUufS2X1r2QJKJEF/OmgFnG9OtzLwsfe06xXI6K86RKZ+lu3R1z+B4gmFZz6h63vWaDxGqHGoBrKE0QKI4pAM+Zl6+lNRk+E0F2M4Q5ZLcb0whP3ARpDna1X19Gp/Djk+f4juRERhsIi+KkiVmmslVVTKqRuXqGh+Iwjzp0Tvt/lFnmDgvj420rkVrQfkIW/w+/BLBu++cjKV7hcwg1OScn+6ad+Gr2wPQ973CvqJrIIMpxiXcizCvEeoI7rywHK/6EYrJTWWPEmlSAkusECkarTGttG3u7f9nlYgOHXMK1FvAxlIG6Je4WSHRGKNU+w6OpbscuQIDAQAB",
+  "permissions": [
+    "bookmarks",
+    "notifications",
+    "nativeMessaging",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Bookmark Manager",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "128": "icon.png"
+  }
+}

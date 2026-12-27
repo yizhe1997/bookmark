@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Bookmark Manager</title>
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#d9dce1, #3c4048); --dim: light-dark(#5b6270, #a4abb8); --accent: light-dark(#1a5fd0, #8ab4ff); --card: light-dark(#f4f6f9, #2a2d33); }
+  body { width: 380px; margin: 0; font: 13px/1.45 system-ui, sans-serif; background: light-dark(#fff, #1f2125); }
+  main { padding: 12px; }
+  p { margin: 0; }
+  .dim { color: var(--dim); }
+  input { width: 100%; box-sizing: border-box; padding: 9px 10px; font: inherit; border: 1px solid var(--line); border-radius: 8px; }
+  #results { max-height: 200px; overflow-y: auto; }
+  #results a { display: block; padding: 8px; margin-top: 4px; border-radius: 8px; color: inherit; text-decoration: none; }
+  #results a:hover, #results a:focus-visible { background: var(--card); }
+  #results p { margin-top: 8px; }
+  strong { display: block; overflow-wrap: anywhere; }
+  .path { font-size: 12px; color: var(--accent); }
+  section { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  button { font: inherit; padding: 5px 11px; border: 1px solid var(--line); border-radius: 7px; background: transparent; color: inherit; cursor: pointer; }
+  button:hover:enabled { background: var(--card); }
+  button.main { background: var(--accent); border-color: var(--accent); color: light-dark(#fff, #14171c); }
+  button:disabled { opacity: .55; cursor: default; }
+  #items, .changes { max-height: 200px; overflow-y: auto; }
+  .card { margin-top: 8px; padding: 10px; border-radius: 8px; background: var(--card); }
+  #results:empty ~ section #items { max-height: 330px; }
+  #accept-all { width: 100%; margin-top: 8px; }
+  strong a, li a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  strong a:hover, li a:hover { color: var(--accent); }
+  .card ul { margin: 4px 0; padding-left: 18px; }
+  .card form { display: flex; gap: 6px; margin-top: 8px; }
+  .card form button { white-space: nowrap; }
+  button.quiet { border-color: transparent; color: var(--accent); }
+  [hidden] { display: none !important; }
+  .card div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .row:has(> button + button) { justify-content: flex-start; margin-top: 10px; }
+  .changes p { margin-top: 8px; }
+  footer { padding: 9px 12px; border-top: 1px solid var(--line); font-size: 12px; }
+  #space { padding: 0 12px 9px; font-size: 12px; }
+  #space meter { flex: 1; }
+  .dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #9aa1ad; }
+  .dot.ok { background: #2e9e5b; }
+  .dot.bad { background: #d64545; }
+</style>
+<main>
+  <form id="search" class="row"><input id="query" type="search" placeholder="What do you need?" aria-label="Ask Claude to search your bookmarks" autofocus><button class="main">Ask</button></form>
+  <div id="results" aria-live="polite"></div>
+  <section id="plan" hidden></section>
+  <section>
+    <div class="row"><p id="tidy-text">Loading…</p><button id="tidy" class="main">Tidy</button></div>
+    <button id="accept-all" class="main" hidden></button>
+    <div id="items"></div>
+  </section>
+</main>
+<footer class="row"><span role="status"><span class="dot" id="dot"></span><span id="status">Connecting…</span></span><button id="refresh" hidden></button></footer>
+<label id="space" class="row dim" title="Space for your descriptions in Chrome sync" hidden>Sync space <meter id="space-used" low="0.75" high="0.9" optimum="0"></meter><span id="space-text"></span></label>
+<script src="popup.js"></script>
+</html>
