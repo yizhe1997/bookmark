@@ -15,15 +15,21 @@ A Chrome extension that files new bookmarks for you and helps you find the ones 
 
 ## Install
 
-You need Windows, Chrome, [Node.js](https://nodejs.org) and [Claude Code](https://claude.com/claude-code), signed in with `claude auth login`.
+You need Windows or a Mac, and Chrome, Git, [Node.js](https://nodejs.org) and [Claude Code](https://claude.com/claude-code), signed in with `claude auth login`.
 
 1. Download this repository and open a terminal in its folder:
-   ```powershell
+   ```sh
    git clone https://github.com/yizhe1997/bookmark.git; cd bookmark
    ```
-2. Connect Chrome to Claude and add the `bookmarks` skill to Claude Code:
+2. Connect Chrome to Claude and add the `bookmarks` skill to Claude Code.
+
+   Windows:
    ```powershell
    powershell -ExecutionPolicy Bypass -File scripts\install.ps1
+   ```
+   Mac:
+   ```sh
+   sh scripts/install.sh
    ```
 3. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the `extension` folder.
 4. Open Claude Code and say **"set up my bookmarks"**. Claude describes the bookmarks you already have and asks you about any it can't work out.
@@ -43,13 +49,17 @@ Click the extension's icon. A green dot means Claude is ready.
 
 | Problem | Fix |
 |---|---|
-| Helper not connected | Run step 2 again, then restart Chrome. Also needed if you move the folder. |
+| Helper not connected | Run step 2 again, then restart Chrome. Also needed if you move the folder or, on a Mac, reinstall Node.js or Claude Code. |
 | Claude is signed out | Run `claude auth login`. |
-| No popup after bookmarking | Turn on Windows notifications for Chrome. There is also no popup if the link is already in the right folder. |
+| No popup after bookmarking | Turn on notifications for Chrome in your system settings. There is also no popup if the link is already in the right folder. |
 | Something else | Look in `data/helper.log`. |
 
-To uninstall, remove the extension from Chrome and run `powershell -ExecutionPolicy Bypass -File scripts\install.ps1 -Uninstall`.
+To uninstall, remove the extension from Chrome and run the step 2 command again with `-Uninstall` (Windows) or `--uninstall` (Mac) at the end.
 
 ## Development
 
 After changing the extension, click its reload arrow in `chrome://extensions`. Run the checks with `node helper/test.js`; add `--live` to include real Claude requests. [docs/design.md](docs/design.md) covers how it works, the decisions behind it and the roadmap.
+
+## License
+
+[MIT](LICENSE)

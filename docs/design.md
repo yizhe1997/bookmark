@@ -26,7 +26,7 @@ Chrome bookmark event -> extension -> helper (Node) -> page fetch + Claude CLI -
 
 ## Skill
 
-`skills/bookmarks` is for work that needs a conversation: setup, first descriptions, vague searches and bulk tidy-ups. `install.ps1` links it into `~/.claude/skills`, so it works from any project and follows changes in this repo.
+`skills/bookmarks` is for work that needs a conversation: setup, first descriptions, vague searches and bulk tidy-ups. The installer links it into `~/.claude/skills`, so it works from any project and follows changes in this repo.
 
 - **Vague searches:** `find` only matches words. Claude turns the need into synonyms first, and reads the full list before saying there is nothing.
 - **Bulk tidy:** the skill cannot change bookmarks. It checks an agreed plan against Chrome and saves it as `data/plan.json`. The popup shows it, and the extension applies it on a click. Links that changed since the plan was made are left alone.
@@ -39,6 +39,12 @@ Chrome bookmark event -> extension -> helper (Node) -> page fetch + Claude CLI -
 - The newer version of an entry wins. Links are matched by Chrome's bookmark ID, then by name and address.
 - A copy that cannot be read is left alone while this computer has undescribed links, because it may still be arriving.
 - Chrome allows 100 KB. 221 links take 47 KB, so there is room for roughly 420. The popup shows how full it is. Past that, entries for bookmarks this computer does not have are dropped first, and in the end only the owner's corrections are synced.
+
+## Windows and Mac
+
+Only the installers, the way Chrome starts the helper and the path to Chrome's bookmarks differ. On Windows the helper is registered in the registry and started by `host.bat`. On a Mac it is registered by a file in Chrome's folder and started by `host.sh`, which the installer writes with the locations of Node and Claude, because apps opened from the Dock do not get the terminal's `PATH`.
+
+The Mac installer, helper and skill were tested in a simulated Mac; not yet tried with Chrome on a real one.
 
 ## Uncertain links
 

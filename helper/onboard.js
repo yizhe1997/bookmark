@@ -1,10 +1,12 @@
 // node helper/onboard.js   syncs data/index.jsonl with Chrome, then inspects links that have no description yet.
 // Safe to stop and rerun. Only reads Chrome's bookmarks file.
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { DATA, readPage, askClaude, isPrivate, cleanUrl } = require('./suggest');
 
-const CHROME = path.join(process.env.LOCALAPPDATA || '', 'Google/Chrome/User Data/Default/Bookmarks');
+const CHROME = process.platform === 'darwin' ? path.join(os.homedir(), 'Library/Application Support/Google/Chrome/Default/Bookmarks')
+  : path.join(process.env.LOCALAPPDATA || '', 'Google/Chrome/User Data/Default/Bookmarks');
 const INDEX = path.join(DATA, 'index.jsonl');
 
 const SYSTEM = `You write entries for a personal index of bookmarks, so the owner can later ask "do I have something for X?".

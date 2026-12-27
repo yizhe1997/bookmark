@@ -78,7 +78,7 @@ const folderSchema = (folders) => ({
   properties: { purpose: { type: 'string' }, folder: { enum: [...folders, null] }, newFolder: { type: ['string', 'null'] }, sure: { type: 'boolean' } },
 });
 
-const LOCAL = path.join(os.homedir(), '.local', 'bin', 'claude.exe');
+const LOCAL = path.join(os.homedir(), '.local', 'bin', process.platform === 'win32' ? 'claude.exe' : 'claude');
 const claude = () => (fs.existsSync(LOCAL) ? LOCAL : 'claude');
 
 const signedIn = () => new Promise((resolve) => execFile(claude(), ['auth', 'status'], { cwd: os.tmpdir(), windowsHide: true, timeout: 15000 },

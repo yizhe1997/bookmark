@@ -9,7 +9,9 @@ const { isPrivate, cleanUrl, place } = require('./suggest');
 
 function callHost(message) {
   return new Promise((resolve, reject) => {
-    const child = spawn('cmd.exe', ['/d', '/c', path.join(__dirname, 'host.bat')]);
+    // On a Mac, run scripts/install.sh first: it writes host.sh.
+    const child = process.platform === 'win32' ? spawn('cmd.exe', ['/d', '/c', path.join(__dirname, 'host.bat')])
+      : spawn(path.join(__dirname, 'host.sh'), { env: { HOME: process.env.HOME, PATH: '/usr/bin:/bin' } }); // the bare PATH Chrome gets from the Dock
     const chunks = [];
     child.stdout.on('data', (d) => chunks.push(d));
     child.on('error', reject);

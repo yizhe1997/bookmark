@@ -37,7 +37,8 @@ Run `status` and do only what is missing.
 
 1. **Claude signed out:** the user runs `claude auth login` themselves.
 2. **Helper not registered:** give the user this command to run in their own terminal, since registry changes made from inside an app may not reach Chrome. `<repo>` is the folder `status` prints.
-   `powershell -ExecutionPolicy Bypass -File "<repo>\scripts\install.ps1"`
+   Windows: `powershell -ExecutionPolicy Bypass -File "<repo>\scripts\install.ps1"`
+   Mac: `sh "<repo>/scripts/install.sh"`
 3. **Extension:** Chrome only lets the user load it. Ask them to open `chrome://extensions`, turn on Developer mode, click **Load unpacked** and choose `<repo>\extension`.
 4. **First descriptions:** first ask which sites must never be opened, such as banks and work tools, and add their hosts to `<repo>\data\private-hosts.txt`, one per line. Local, login and dashboard pages are already skipped. Then run `update`. It takes about a minute per 100 links, so run it in the background, and it is safe to rerun.
 5. **Unclear entries:** go through the ones `review` lists with the user, a few at a time. Offer your best guess each time and save the answers with `set`.

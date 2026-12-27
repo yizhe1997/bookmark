@@ -1,5 +1,6 @@
 // Commands for the bookmarks skill; see SKILL.md. Reads Chrome's bookmarks file, never writes it.
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const { readChrome, readIndex, sync, save, update } = require('../../helper/onboard');
@@ -30,6 +31,7 @@ async function review(entries, chrome) {
 }
 
 function registered() {
+  if (process.platform === 'darwin') return fs.existsSync(path.join(os.homedir(), 'Library/Application Support/Google/Chrome/NativeMessagingHosts/com.bookmark_manager.helper.json'));
   try { execFileSync('reg', ['query', 'HKCU\\Software\\Google\\Chrome\\NativeMessagingHosts\\com.bookmark_manager.helper'], { stdio: 'ignore' }); return true; } catch { return false; }
 }
 
