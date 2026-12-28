@@ -49,6 +49,16 @@ let asked = 0; // a newer question or more typing makes an older answer stale
 function clearResults() {
   asked++;
   drawResults([]);
+  chrome.storage.session.remove('search');
+}
+
+// Chrome closes the popup when you open a link, so the last search is kept until you change it or quit Chrome.
+async function restoreSearch() {
+  const { search } = await chrome.storage.session.get('search');
+  if (!search || $('query').value) return;
+  $('query').value = search.query;
+  $('query').select(); // typing replaces it
+  drawResults(search.found, search.note);
 }
 
 async function askForResults() {
@@ -56,12 +66,15 @@ async function askForResults() {
   if (!query) return;
   const mine = ++asked;
   drawResults([], 'Claude is looking through your bookmarks…');
+  chrome.storage.session.set({ search: { query, found: [] } });
   let found = [], note = '';
   try {
     ({ matches: found } = await ask('find', { query }));
     if (!found.length) note = 'You have nothing saved for that.';
   } catch (error) { note = error.message; }
-  if (mine === asked) drawResults(found, note);
+  if (mine !== asked) return;
+  drawResults(found, note);
+  chrome.storage.session.set({ search: { query, found, note } });
 }
 
 // ---- Tidy: results come through session storage, so they survive closing this popup.
@@ -198,6 +211,7 @@ async function loadIndex() {
 }
 
 async function start() {
+  restoreSearch();
   $('query').oninput = clearResults;
   $('search').onsubmit = (event) => { event.preventDefault(); askForResults(); };
   $('tidy').onclick = () => ask('tidy');

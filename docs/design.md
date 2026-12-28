@@ -18,7 +18,7 @@ Chrome bookmark event -> extension -> helper (Node) -> page fetch + Claude CLI -
 ## Popup
 
 - **Status:** starts the helper and runs `claude auth status`. There is no agent running between requests, so "ready" means the next request should work.
-- **Search:** Enter or Ask sends the list and the question to Claude (Haiku), which can only answer with numbers from that list and a short reason for each. Anything that is not a search is treated as a topic, so the box cannot be used as an open prompt.
+- **Search:** Enter or Ask sends the list and the question to Claude (Haiku), which can only answer with numbers from that list and a short reason for each. Anything that is not a search is treated as a topic, so the box cannot be used as an open prompt. Chrome closes the popup when a link is opened, so the last question and its results are kept until you change the question or quit Chrome.
 - **Tidy:** checks two things at once. Each loose link (on the bookmarks bar, in Other bookmarks or in `Not sure`) gets a folder suggestion. `helper/review.js` looks over everything else: code finds exact duplicates, dead pages and empty folders, and one Claude request (Sonnet) finds misplaced links and sets that deserve a subfolder. Every suggestion is checked against Chrome before it is shown. Suggestions stay available if the popup closes, and anything you keep is not asked again.
 - **Accept all:** takes the main choice on every card, except where Claude was only guessing. One Undo covers everything accepted in the same tidy.
 - **Not right?:** saves what you say as a note in the index, then suggests again and rewrites the description. Notes go into every later request about that link and outrank the page itself.
